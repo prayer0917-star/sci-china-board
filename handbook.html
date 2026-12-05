@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>巴菲特 · 芒格 · 段永平｜全局实战精编手册</title>
+<style>
+:root {
+  --bg: #eeeeea; --panel: #ffffff; --side: #f7f7f4; --text: #1d1d1b; --muted: #666660;
+  --border: #dfdfd8; --border-soft: #eaeae4; --accent: #111110; --accent-soft: #f3f3ee;
+  --code-bg: #f3f3ee; --callout-bg: #f8f8f4; --callout-border: #111110; --red: #e1341e;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-head: Georgia, "Iowan Old Style", "Songti SC", "Noto Serif SC", "SimSun", serif;
+}
+body.dark {
+  --bg: #121315; --panel: #191b1e; --side: #15171a; --text: #e8e8e4; --muted: #9a9a94;
+  --border: #2a2c30; --border-soft: #222428; --accent: #f2f2ee; --accent-soft: #24262a;
+  --code-bg: #222428; --callout-bg: #1d1f23; --callout-border: #d8d8d0; --red: #ff5b45;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font); -webkit-font-smoothing: antialiased;
+  background: var(--bg); color: var(--text); line-height: 1.82; display: flex; min-height: 100vh;
+}
+aside {
+  width: 286px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--border);
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 22px 16px 32px;
+}
+.nav-top { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 980px;
+  font-size: 12px; font-weight: 500; text-decoration: none; color: var(--text);
+  background: var(--panel); border: 1px solid var(--border); transition: all .15s;
+}
+.nav-pill:hover { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.brand {
+  font-family: var(--font-head); font-weight: 600; font-size: 17px; color: var(--text);
+  margin-bottom: 12px; letter-spacing: -.01em;
+}
+.tools { display: flex; gap: 8px; margin-bottom: 16px; }
+#search {
+  flex: 1; padding: 7px 11px; border: 1px solid var(--border); border-radius: 980px;
+  background: var(--panel); color: var(--text); font-size: 12.5px; outline: none;
+}
+#search:focus { border-color: var(--accent); }
+.btn {
+  padding: 6px 11px; border: 1px solid var(--border); border-radius: 980px;
+  background: var(--panel); color: var(--text); cursor: pointer; font-size: 12px; transition: all .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.toc-h2, .toc-h3 {
+  display: block; text-decoration: none; color: var(--text); padding: 6px 10px;
+  border-radius: 6px; font-size: 12.5px; line-height: 1.45; margin-bottom: 2px; transition: all .14s;
+}
+.toc-h2 { font-weight: 600; margin-top: 8px; }
+.toc-h3 { padding-left: 18px; color: var(--muted); font-size: 12px; }
+.toc-h2:hover, .toc-h3:hover { background: var(--accent-soft); color: var(--accent); }
+main {
+  flex: 1; max-width: 960px; margin: 0 auto; padding: 30px 42px 84px;
+}
+.hero {
+  background: var(--panel); border: 1px solid var(--border); border-top: 3px solid var(--accent);
+  border-radius: 12px; padding: 26px 32px 24px; margin-bottom: 24px;
+  box-shadow: 0 1px 2px rgba(17,17,16,.04), 0 10px 28px rgba(17,17,16,.05);
+}
+.hero h1 {
+  font-family: var(--font-head); margin: 0 0 8px; font-size: 27px; font-weight: 500;
+  letter-spacing: -.015em; color: var(--text); line-height: 1.3;
+}
+.hero-sub { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.hero-ep {
+  margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border-soft);
+  font-family: var(--font-head); font-size: 12.5px; color: var(--muted); letter-spacing: .02em;
+}
+.doc-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 28px 36px 40px; box-shadow: 0 1px 2px rgba(17,17,16,.04), 0 10px 28px rgba(17,17,16,.05);
+}
+h2 {
+  font-family: var(--font-head); margin: 40px 0 16px; padding: 0 0 8px 12px;
+  border-left: 3px solid var(--accent); border-bottom: 1px solid var(--border-soft);
+  color: var(--text); font-size: 20px; font-weight: 600; scroll-margin-top: 20px; line-height: 1.4;
+}
+h3 {
+  margin: 26px 0 12px; padding: 9px 14px; background: var(--callout-bg);
+  border: 1px solid var(--border-soft); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; font-size: 15.5px; font-weight: 600; color: var(--text);
+  scroll-margin-top: 20px; line-height: 1.5;
+}
+p, li { font-size: 14.8px; line-height: 1.84; }
+ul, ol { padding-left: 22px; margin: 10px 0 16px; }
+li { margin: 8px 0; }
+code {
+  background: var(--code-bg); border: 1px solid var(--border-soft); padding: 1px 6px;
+  border-radius: 4px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px;
+}
+.callout {
+  background: var(--callout-bg); border: 1px solid var(--border);
+  border-left: 3px solid var(--callout-border);
+  padding: 15px 19px; border-radius: 0 8px 8px 0; margin: 16px 0;
+}
+.callout p { margin: 5px 0; font-size: 14px; }
+.q-item { margin: 7px 0; font-size: 14px; line-height: 1.78; }
+.table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; }
+table {
+  width: 100%; border-collapse: collapse; background: var(--panel); font-size: 13.5px; line-height: 1.65;
+}
+th, td { border-bottom: 1px solid var(--border-soft); padding: 10px 12px; text-align: left; vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 600; font-size: 12.5px; letter-spacing: .03em; color: var(--text); }
+tbody tr:nth-child(even) td { background: var(--callout-bg); }
+tbody tr:last-child td { border-bottom: none; }
+.checklist {
+  background: var(--callout-bg); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 20px; margin: 16px 0;
+}
+.chk-item {
+  display: flex; align-items: flex-start; gap: 11px; padding: 10px 0;
+  border-bottom: 1px dashed var(--border); cursor: pointer; font-size: 14.5px; line-height: 1.75;
+}
+.chk-item:last-child { border-bottom: none; }
+.chk-item input { margin-top: 5px; transform: scale(1.2); accent-color: var(--accent); }
+.chk-item input:checked + span { text-decoration: line-through; color: var(--muted); }
+hr { border: none; border-top: 1px solid var(--border-soft); margin: 30px 0; }
+mark { background: #ffe58f; color: #000; padding: 0 2px; border-radius: 2px; }
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); padding: 14px 14px 12px; }
+  main { padding: 20px 14px 60px; }
+  .doc-card { padding: 20px 18px 28px; }
+  /* 窄屏：目录不再占满首屏，收成限高可滚动区，正文直接进首屏 */
+  #toc { max-height: 33vh; overflow-y: auto; margin-top: 10px; padding-right: 4px;
+    border-top: 1px solid var(--border-soft); padding-top: 10px; }
+  .brand { font-size: 15px; margin-bottom: 10px; }
+  .nav-top { margin-bottom: 10px; }
+}
+@media (max-width: 560px) {
+  #toc { max-height: 26vh; }
+  main { padding: 16px 12px 48px; }
+  .doc-card { padding: 18px 15px 24px; }
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="nav-top">
+    <a class="nav-pill" href="./index.html">← 返回看板</a>
+  </div>
+  <div class="brand">巴芒段实战精编手册</div>
+  <div class="tools">
+    <input id="search" type="text" placeholder="搜索关键词（如：茅台 / 负债 / 恐慌）"/>
+    <button class="btn" id="themeBtn" title="切换护眼模式">🌙</button>
+  </div>
+  <nav id="toc"><a class="toc-h2" href="#sec-1">全局总纲：一套能用五十年的底层操作系统</a><a class="toc-h2" href="#sec-2">模块一｜巴菲特商业与估值底层骨架</a><a class="toc-h3" href="#sec-3">1.1 巴芒偏好的 5 种商业原型（+ 1 种天然排斥的反面原型）</a><a class="toc-h3" href="#sec-4">1.2 巴菲特选公司的“四把基础尺子”与 3 个必打实战补丁</a><a class="toc-h3" href="#sec-5">1.3 巴菲特的 4 个底层估值硬逻辑</a><a class="toc-h2" href="#sec-6">模块二｜芒格思维模型与《人类误判心理学》防坑手册</a><a class="toc-h3" href="#sec-7">芒格最锋利的武器：反过来想（Inversion）+ 事前验尸（Pre-Mortem）</a><a class="toc-h2" href="#sec-8">模块三｜段永平中国本土化实战心法</a><a class="toc-h3" href="#sec-9">3.1 “散户语言 → 老板语言”强制翻译对照表</a><a class="toc-h3" href="#sec-10">3.2 段永平“不为清单（Stop Doing List）”——8 条保命铁律</a><a class="toc-h3" href="#sec-11">3.3 终极一问：“10 年后它还在不在？会比今天更强吗？”</a><a class="toc-h2" href="#sec-12">模块四｜知行合一：SCI 六步闭环实操流程</a><a class="toc-h2" href="#sec-13">模块五｜熊市恐慌时的“心理稳压急救页”</a><a class="toc-h2" href="#sec-14">模块六｜Core 九股全景体检与作战底图（2026-11-28 基线）</a><a class="toc-h3" href="#sec-15">6.1 四把基础尺子体检表（看清每只放宽了哪一把、为什么能放宽）</a><a class="toc-h3" href="#sec-16">6.2 Core 九股清醒标尺作战地图（按距离唤醒价由近到远）</a><a class="toc-h2" href="#sec-17">模块七｜30 天大脑重塑日常打卡节奏</a></nav>
+</aside>
+<main id="content">
+  <div class="hero">
+    <h1>巴菲特 · 芒格 · 段永平｜全局实战精编手册</h1>
+    <div class="hero-sub">SCI-China 个人离线投资宪章 · 生成日期：2026-11-30 · 零外部依赖 · 双击即读</div>
+    <div class="hero-ep">In Memory of Charlie Munger (1924–2023) &amp; Warren Buffett (1930–2026) · “Kindness is costless but also priceless.”</div>
+  </div>
+  <div class="doc-card">
+  <div class="callout"><p><strong>编制日期</strong>：2026-11-30 ｜ <strong>定位</strong>：个人离线案头实战手册（非碎片金句合集，而是从商业底层到心理防线的全局闭环体系）  </p><p><strong>使用铁律</strong>：市场狂热时翻《模块三：人类误判防坑》；市场暴跌恐慌时翻《模块五：熊市稳压急救页》与《模块六：Core 九股作战底图》。</p></div><hr/><h2 id="sec-1">全局总纲：一套能用五十年的底层操作系统</h2><p>巴菲特、芒格、段永平三个人讲了一辈子，其实全部浓缩成<strong>同一套极简操作系统</strong>：</p><ol><li><strong>世界观（买公司不是买代码）</strong>：股票不是屏幕上跳动的筹码，而是<strong>企业所有权的一部分</strong>。用“花全款把这家店盘下来当老板”的语言思考一切问题。</li><li><strong>筛选器（只看极少数好生意）</strong>：全市场 5,000 家公司，95% 与你无关。用<strong>六把财务与商业硬尺</strong>筛出未来 10 年护城河更宽、老板诚实、现金流真实的极少数复利机器。</li><li><strong>定价锚（地心引力与安全边际）</strong>：利率之于估值就像地心引力（A 股同时受美债全球资金锚与中国无风险利率锚约束）。<strong>好公司不等于任何价格都划算</strong>，只在清醒时提前写死唤醒价与安全边际。</li><li><strong>防弹衣（反过来想与不为清单）</strong>：先想清楚“如果 3–5 年后我亏惨了，最可能死在哪”，避开所有会让你永久出局的雷区（杠杆、不懂硬做、贵价接盘、单一政治/技术毁灭开关）。</li><li><strong>胜负手（坐等与挥棒）</strong>：一辈子真正笃定的机会只有五六次。平时 95% 的时间什么都不干、只攒子弹和读书；等到市场先生发疯把顶级好公司砸进唤醒区，按提前写好的标尺从容分批伸手。</li></ol><hr/><h2 id="sec-2">模块一｜巴菲特商业与估值底层骨架</h2><h3 id="sec-3">1.1 巴芒偏好的 5 种商业原型（+ 1 种天然排斥的反面原型）</h3><div class="table-wrap"><table><thead><tr><th>原型分类</th><th>核心商业特征</th><th>国际经典镜像</th><th>咱们 Core 九股对号入座</th></tr></thead><tbody><tr><td><strong>原型 ① 极致轻资产印钞机</strong></td><td>低 Capex、高毛利、强定价权、几乎不用再投钱就能年年提价</td><td>喜诗糖果（See&#x27;s Candies）</td><td><strong>贵州茅台</strong>（毛利 90%、Capex 仅占 OCF 5%）</td></tr><tr><td><strong>原型 ② 天然垄断收费站</strong></td><td>前期建坝/铺轨重，建完 50–100 年零对手、稳收过路费</td><td>BNSF 铁路 / BHE 能源</td><td><strong>长江电力</strong>（六库联调、占全国水电 15.8%）</td></tr><tr><td><strong>原型 ③ 工业隐形收税官</strong></td><td>占下游总成本极小（&lt;5%）但决定零容错安全，双寡头或高毛利刀片复购</td><td>精密核心零部件</td><td><strong>华明装备</strong>（毛利 60%）、<strong>中密控股</strong>（修复毛利 80.8%）</td></tr><tr><td><strong>原型 ④ 极致规模成本飞轮</strong></td><td>不靠暴利，靠极致效率/良率/垂直自供把对手卷出局、越卷份额越高</td><td>开市客（Costco）</td><td><strong>福耀玻璃</strong>（全球 37%）、<strong>宁德时代</strong>（全球 39.1%）</td></tr><tr><td><strong>原型 ⑤ 全球化/生态平台</strong></td><td>多产线多极出海或软件+供应链闭环，订单越密飞轮越宽、无单一国家命门</td><td>苹果生态 / 丹纳赫</td><td><strong>迈瑞医疗</strong>（国际 53%）、<strong>思源电气</strong>、<strong>嘉立创</strong></td></tr><tr><td><strong>⚠️ 反面原型（天然排斥）</strong></td><td><strong>重资产 + 无垄断 + 强周期 + 靠借债扩产打价格战</strong></td><td>传统航空 / 峰顶大宗</td><td>绝不进 Core 底仓（如高 PB 周期顶、单一政治开关标的）</td></tr></tbody></table></div><h3 id="sec-4">1.2 巴菲特选公司的“四把基础尺子”与 3 个必打实战补丁</h3><p>经典财务初筛有四把尺子（前两把看能不能赚钱，后两把看钱是不是真的、稳不稳）：</p><ol><li><strong>ROE 连续 5 年 ≥ 15%</strong>：衡量拿股东的钱赚钱的效率。单年高 ROE 可以靠卖资产/补贴做出来，连续 5 年做不出来。</li><li><strong>毛利率长期 ≥ 40%</strong>：定价权最直观的验钞机——涨价客户走不走。</li><li><strong>有息负债 ≤ 3 年净利润</strong>：只算要付利息的债（贷款、债券、超短融 SCP），欠供应商的经营应付款不算。好生意靠自己造血就能扩张，不靠高杠杆赌命。</li><li><strong>自由现金流（FCF）连续 5 年为正</strong>：经营现金流减去维持生意必须花的资本开支。账面利润可以赊出来（如某消费品净利增长但 OCF 暴跌、净现比仅 30%），真现金骗不了人。</li></ol><div class="callout"><p><strong>⚠️ 实战必打的 3 个巴芒级补丁（避免误杀好公司、漏掉真陷阱）</strong>：</p><div class="q-item">• <strong>补丁 ①（毛利率例外）</strong>：<code>毛利率 ≥ 40%</code> 只适合品牌/技术定价权型；<strong>极致成本飞轮型</strong>（开市客 12%、福耀 38.6%、宁德 22.7%、思源/嘉立创 ~30%）要看<strong>“相对同行的超额毛利差”</strong>（宁德 22.7% vs 亿纬/国轩 14%–15%、LG 离补贴就亏）。</div><div class="q-item">• <strong>补丁 ②（负债例外）</strong>：<strong>自然垄断收费站</strong>（长江电力净负债 8.3 倍净利、BNSF 铁路）借的是超低息长期债（长电仅 2.87%），应看<strong>“有息负债 ÷ 经营现金流”与“利息保障倍数”</strong>，不可机械一刀切。另外<strong>金融股</strong>（看净息差/不良/拨备）与<strong>强周期峰顶</strong>（顶峰时四把尺子全过反而最危险）不适用常规四尺。</div><div class="q-item">• <strong>补丁 ③（加上第五、第六把生死尺）</strong>：<strong>第五把尺 = 资本配置（人）</strong>（赚了真现金是分红/真注销回购回馈股东，还是乱并购、低息趴账、高位配售摊薄？）；<strong>第六把尺 = 价格与利率地心引力</strong>（四把尺子只是过去 5 年的后视镜，好公司接在贵价上照样亏 30%–50%）。</div></div><h3 id="sec-5">1.3 巴菲特的 4 个底层估值硬逻辑</h3><ul><li><strong>所有者盈余（Owner Earnings）</strong>：<code>净利润 + 折旧摊销 − 维持现有竞争力必须投入的资本开支</code>。真正属于老板能揣进兜里的钱，才是估值的唯一根基。</li><li><strong>1977 通胀穿透力检验</strong>：高通胀/高利率环境下，最怕的是“营运资本抽血吞金兽”（涨价全被原料、存货和扩产设备吃光）；最爱的是“轻资产高定价权”（几乎不用多投钱就能把通胀传导给客户）。</li><li><strong>利率地心引力</strong>：无风险利率越高，所有未来现金流的折现价值越低。研究 A 股核心资产时，<strong>美债 10Y/30Y 决定全球外资流动性与风险偏好锚，中国 10Y 国债决定本土红利/类债资产底线锚</strong>。高利率紧缩期不是灾难，而是帮咱们把顶级白马砸进唤醒区的黄金发球窗口。</li><li><strong>20 次打孔卡</strong>：假设你一辈子只有一张只能打 20 个孔的卡片，每次重手出击打掉一个孔，你自然会过滤掉 99% 的平庸机会，只在赔率极度悬殊时才挥棒。</li></ul><hr/><h2 id="sec-6">模块二｜芒格思维模型与《人类误判心理学》防坑手册</h2><p>芒格一生最怕的不是算错小数点，而是<strong>大脑被潜意识情绪劫持</strong>。他总结的 25 种人类误判心理学，在实战中最容易让你亏大钱的是下面 <strong>6 大高频陷阱</strong>：</p><div class="table-wrap"><table><thead><tr><th>心理陷阱</th><th>典型大脑幻觉</th><th>咱们实战中的真实防坑案例</th><th>物理破解药方</th></tr></thead><tbody><tr><td><strong>1. 激励偏见与权威光环</strong></td><td>“某大 V / 机构 / 卖方研报都在吹这只股，肯定错不了”</td><td>券商永远只写“增速故事”，极少算清超短融漏项、汇兑裸露或 H 股稀释</td><td>永远只看一手财报附注与现金流，<strong>独立用六把尺子复核</strong>，不盲从任何名人光环</td></tr><tr><td><strong>2. 沉没成本与成本锚定</strong></td><td>“我成本 27 块，现在 23 块，等它涨回 27 块回本我再走”</td><td><strong>卫星化学</strong>已判 <code>Too Hard</code>（单一政治开关+重资本扩产），执着成本线只会扛更大风险</td><td>问自己：<strong>如果今天手里全是现金，我还会在这个价位选它吗？</strong> 不会就按纪律分批置换</td></tr><tr><td><strong>3. 社会认同与 FOMO（怕踏空）</strong></td><td>“别人都赚钱了，嘉立创利润翻倍、长电天天创新高，再不上车来不及了”</td><td><strong>嘉立创</strong> 42x PE（次新小盘溢价 + 27-08 大解禁）、<strong>长江电力</strong> 31 元仅 3.2% 股息</td><td>记住芒格铁律：<strong>赚钱靠坐等，错过不亏钱，追高才永久亏钱</strong></td></tr><tr><td><strong>4. 近因偏见与线性外推</strong></td><td>“这季度利润翻倍，以后每年都能翻倍” / “这季度跌了 15%，完了没救了”</td><td>周期峰顶追高 AI 硬件；或被 <strong>福耀/迈瑞</strong> 人民币升值汇兑噪音吓到误判主业恶化</td><td>拉长到 5–10 年跨周期看毛利率与市占率，把<strong>账面财务噪音</strong>与<strong>经营本质恶化</strong>剥离</td></tr><tr><td><strong>5. 讨厌亏损与过早恐慌</strong></td><td>“跌了 20% 新闻全在喊崩盘，赶紧跑吧”</td><td>宁德从 467 杀到 215 时全网喊周期夕阳股，却忽略 11x 扣质保 EV 与二线出清逻辑</td><td><strong>只在清醒时写死唤醒价和证伪红线</strong>；暴跌时只核对红线，红线没破就不被情绪带跑</td></tr><tr><td><strong>6. 过度自信与能力圈幻觉</strong></td><td>“这个黑科技 / 政治博弈我稍微研究一下就能搞懂”</td><td>远离人形机器人纯概念炒作、看不清技术终局或命悬单一外交开关的标的</td><td>建一个大大的 <strong><code>Too Hard Pile（太难了文件夹）</code></strong>，看不懂直接扔进去，零遗憾</td></tr></tbody></table></div><h3 id="sec-7">芒格最锋利的武器：反过来想（Inversion）+ 事前验尸（Pre-Mortem）</h3><ul><li>芒格名言：<strong>“如果我知道我会死在哪里，我就永远不去那个地方。”</strong></li><li><strong>实操铁律</strong>：每当你觉得一只股票“简直太完美了”，立刻强迫自己切换到空头律师视角，写下<strong>“假设 3 年后我在这只股上亏了 50%，最可能的 3 种死法是什么？”</strong>，并为每种死法配一条可量化的财报证伪红线。</li></ul><hr/><h2 id="sec-8">模块三｜段永平中国本土化实战心法</h2><p>段永平是把巴芒思想翻译成中文日常常识最透彻的人，核心浓缩为三件套：</p><h3 id="sec-9">3.1 “散户语言 → 老板语言”强制翻译对照表</h3><div class="table-wrap"><table><thead><tr><th>散户脑回路（立刻戒掉）</th><th>老板脑回路（强迫自己每天这么说）</th></tr></thead><tbody><tr><td>“茅台 1,459 元会不会跌破 1,400 支撑位？”</td><td>“花 1.82 万亿全盘拿下茅台酒厂，白送 1,729 亿现金，寒冬里稳赚 700–830 亿，按 3.5% 股息值不值？跌到 1,220（4.2% 股息）香不香？”</td></tr><tr><td>“福耀三季报扣非 -15%，是不是见顶了？”</td><td>“我开的全球第一汽车玻璃厂，毛利率反而涨到了 32.5%，账面少赚的 10.67 亿只是美元存款汇率波动，生意到底变好了还是变坏了？”</td></tr><tr><td>“宁德跌了一半，会不会继续暴跌？”</td><td>“花 1 万亿盘下全球 40% 电池厂，明年多交 4% 税，对手全亏本退场、我还有 18%+ 毛利，匈牙利工厂刚投产，十年后它还在不在？”</td></tr><tr><td>“大盘明天是涨是跌？美联储哪天降息？”</td><td>“我猜不到明天天气，但我知道高利率持续半年会把好生意砸出打折价，我留好现金等闹钟响就行。”</td></tr><tr><td>“这只股套了我 15%，回本我就走。”</td><td>“股票根本不知道我的成本价。现在这个价格，它的未来 10 年现金流折现划不划算？”</td></tr></tbody></table></div><h3 id="sec-10">3.2 段永平“不为清单（Stop Doing List）”——8 条保命铁律</h3><ol><li><strong>绝不加杠杆、绝不融资融券</strong>（杠杆会把暂时的波动变成永久的归零）。</li><li><strong>绝不做空</strong>（做多最多亏 100%，做空亏损无限且与时间复利为敌）。</li><li><strong>绝不碰看不懂的生意</strong>（宁可错过十只暴涨妖股，绝不踩一只能力圈外的雷）。</li><li><strong>绝不预测短期大盘和宏观拐点</strong>（把精力花在搞懂 9 家公司，而不是猜美联储讲话）。</li><li><strong>绝不看 K 线、分时图、技术指标做决定</strong>（K 线只记录情绪噪音，不产生一分钱现金流）。</li><li><strong>绝不因为“便宜”去接烂生意</strong>（平庸公司再便宜，时间也是你的敌人）。</li><li><strong>绝不把鸡蛋全押在同一种死穴上</strong>（如华明装备与思源电气同吃全球电网红利，必须合并控仓）。</li><li><strong>绝不在没写完 4 行验尸笔记前冲动动手</strong>（慢下来，就是最顶级的风控）。</li></ol><h3 id="sec-11">3.3 终极一问：“10 年后它还在不在？会比今天更强吗？”</h3><p>判断一家公司值不值得放进压舱石，别被今年明年的 EPS 波动牵着鼻子走，就问自己：<strong>把电脑关掉、去荒岛住 10 年回来，这家公司是不是大概率还活着、市占率更高、现金流更厚、别人依然干不掉它？</strong> 如果答案是肯定的，你只需要等一个舒服的价格。</p><hr/><h2 id="sec-12">模块四｜知行合一：SCI 六步闭环实操流程</h2><p>咱们已经把巴芒段思想直接锻造成了可重复执行的 <strong>SCI 六步流水线</strong>：</p><ol><li><strong>Step 1–4｜财报排雷与双盲估值（守门员）</strong>：洗净财报、蓝红双盲互挑毛病（专抓超短融漏项、真净现金、汇兑噪音、存货/应收水分），定出跨周期合理中枢与下行唤醒价。</li><li><strong>Step 5｜巴芒终局七问（商业定性）</strong>：拷问 10 年护城河、真实定价权、行业终局、增量 ROIC、老板人品、单一命门（Too Hard 一票否决）与机会成本。</li><li><strong>Step 6｜五维深度看透（重手前最后一公里）</strong>：① 单位经济+全球同行对标 → ② 开市客热狗执行基因 → ③ 10 年钱去哪了账本 → ④ 当下产业链与草根实证 → ⑤ 10 年尸检演练 + 清醒标尺。</li><li><strong>物理设闹钟（平时完全不管）</strong>：在行情软件里只设 <strong>唤醒价提醒</strong>，把软件扔进末页文件夹，回归生活与主业攒子弹。</li><li><strong>闹钟响了先刹车（4 行验尸 Checklist）</strong>：动用真金白银前，打开 <code>JOURNAL_决策复盘与错题本.md</code> 写完 4 行字：现价位置、6 条证伪红线核验、最坏 3 种死法承受力、自查心理偏见。</li><li><strong>每季年报验货（只盯证伪红线）</strong>：平时不听小作文，只在季报/年报披露时，逐条核对每家公司的 6 条证伪红线——没破就安心拿着，真破了就果断认错换仓。</li></ol><hr/><h2 id="sec-13">模块五｜熊市恐慌时的“心理稳压急救页”</h2><div class="callout"><p><strong>什么时候打开这一页？</strong> 当市场连续暴跌、新闻全是“经济崩了/行业完了/外资跑光了”、某只 Core 标的真的跌进唤醒区，而你手心出汗、心里发毛、怀疑自己看错的时候。</p></div><p><strong>深呼吸 30 秒，逐条默念并勾选下面 5 件事</strong>：</p><div class="checklist"><label class="chk-item"><input type="checkbox"/><span><strong>1. 我等的就是今天</strong>：高利率紧缩和恐慌新闻，是市场先生把好公司打折递给我的<strong>唯一方式</strong>。如果今天到处都是好消息，它绝不可能跌到这个唤醒价。</span></label><label class="chk-item"><input type="checkbox"/><span><strong>2. 核对“死穴红线”而不是“今日跌幅”</strong>：打开该标的的 6 条证伪台账——它的全球市占率崩了吗？核心毛利率永久失守了吗？现金流造假了吗？如果只是情绪杀估值、汇兑噪音或短期行业寒冬，<strong>生意根本没坏</strong>。</span></label><label class="chk-item"><input type="checkbox"/><span><strong>3. 确认我没有加杠杆、用的是 3–5 年不用的闲钱</strong>：哪怕明天再跌 20%，也不会影响我吃饭、还贷和生活，时间站在我这边。</span></label><label class="chk-item"><input type="checkbox"/><span><strong>4. 严守“分批”而不是“一把梭哈”</strong>：没人能精准踩在最低点那一分钱。按唤醒价 → 观察带下沿 → 安全边际分 2–3 批从容接，跌越多越从容。</span></label><label class="chk-item"><input type="checkbox"/><span><strong>5. 问自己 5 年后回看今天</strong>：5 年后回看，我会后悔在 4.5%–5% 股息垫时按纪律分批拿下了全球第一的压舱石，还是会后悔被吓跑、等涨回高位再拍断大腿？</span></label></div><hr/><h2 id="sec-14">模块六｜Core 九股全景体检与作战底图（2026-11-28 基线）</h2><h3 id="sec-15">6.1 四把基础尺子体检表（看清每只放宽了哪一把、为什么能放宽）</h3><div class="table-wrap"><table><thead><tr><th>标的</th><th>梯队</th><th>① 5年ROE≥15%</th><th>② 毛利≥40%</th><th>③ 有息债≤3年净利</th><th>④ 5年正FCF</th><th>尺子体检与梯队定位逻辑</th></tr></thead><tbody><tr><td><strong>贵州茅台</strong></td><td>一梯队</td><td>✅ 30%+</td><td>✅ 90%</td><td>✅ 零负债</td><td>✅</td><td><strong>四把满贯</strong>｜中国喜诗糖果，零债+1,729亿真现金</td></tr><tr><td><strong>华明装备</strong></td><td>一梯队</td><td>✅ 19–22%</td><td>✅ 56–60%</td><td>✅ 微负债</td><td>✅</td><td><strong>四把满贯</strong>｜全球分接开关双寡头，工业收税官</td></tr><tr><td><strong>迈瑞医疗</strong></td><td>二梯队</td><td>✅ 22–29%</td><td>✅ 61%</td><td>✅ 零负债</td><td>✅</td><td><strong>四把满贯</strong>｜国际占比 53%，跨行业零相关医疗白马</td></tr><tr><td><strong>福耀玻璃</strong></td><td>一梯队</td><td>✅ 22–25%</td><td>🟡 38.6%</td><td>✅ 近净现金</td><td>✅</td><td><strong>成本飞轮型</strong>｜全球 37% 碾压对手（板硝子仅 1% 利）</td></tr><tr><td><strong>长江电力</strong></td><td>一梯队</td><td>✅ ~15%</td><td>✅ 61%</td><td>🟡 水电8x债</td><td>✅</td><td><strong>自然垄断例外</strong>｜2.87% 低息长债 + 600 亿 OCF 压债</td></tr><tr><td><strong>思源电气</strong></td><td>二梯队</td><td>✅ 19–23%</td><td>🟡 30.6%</td><td>✅ 67亿净现金</td><td>✅</td><td><strong>民企全能王</strong>｜核心开关/变毛利 36–39%，储能拉低表观</td></tr><tr><td><strong>嘉立创</strong></td><td>二梯队</td><td>✅ 16–17%</td><td>🟡 30–32%</td><td>✅ 零银行债</td><td>✅</td><td><strong>长尾平台型</strong>｜线上样板毛利 37%，前五客户仅 1.16%</td></tr><tr><td><strong>宁德时代</strong></td><td>二梯队</td><td>✅ 22–25%</td><td>🟡 22.7%</td><td>✅ 2千亿现金</td><td>🟡 扩产波动</td><td><strong>重资产成本霸主</strong>｜毛利超二线 6–8pp，因重扩产放二梯队</td></tr><tr><td><strong>中密控股</strong></td><td>三梯队</td><td>🟡 11–12%</td><td>✅ 42–47%</td><td>✅ 净现金</td><td>✅</td><td><strong>工业刀片现金牛</strong>｜修复毛利 80.8%，因 ROE 偏低放三梯队</td></tr></tbody></table></div><h3 id="sec-16">6.2 Core 九股清醒标尺作战地图（按距离唤醒价由近到远）</h3><div class="table-wrap"><table><thead><tr><th>排序</th><th>梯队</th><th>标的</th><th>参考价</th><th>下行唤醒价（距离）</th><th>唤醒价核心赔率</th><th>核心死穴与证伪红线一句话</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>三梯队</td><td><strong>300470 中密控股</strong></td><td>25.47</td><td><strong>23.00</strong>（-9.7%）</td><td>~14.7x / <strong>4.35%</strong> 股息</td><td>验 26Q4/27Q1 毛利稳在 <code>&gt;=45%</code>、防石化坏账</td></tr><tr><td><strong>2</strong></td><td>二梯队</td><td><strong>300750 宁德时代</strong></td><td>215.89</td><td><strong>185.00</strong>（-14.3%）</td><td>扣质保 EV <strong>~10x</strong> / 回报 <strong>7–8%</strong></td><td><strong>唯一已进关注带</strong>；盯 Q4 OCF 修复与 27 年 4% 税</td></tr><tr><td><strong>3</strong></td><td>二梯队</td><td><strong>002028 思源电气</strong></td><td>102.29</td><td><strong>88.00</strong>（-14.0%）</td><td>~20.1x / 扣现金 ~18.1x</td><td>与华明合并控电网总仓；盯欧美关税与 375 亿订单</td></tr><tr><td><strong>4</strong></td><td>一梯队</td><td><strong>600660 福耀玻璃</strong></td><td>54.17</td><td><strong>46.00</strong>（-15.1%）</td><td>~14.0x / <strong>4.78%</strong> 股息</td><td>一梯队最近；看淡汇兑噪音，盯美厂盈利与汽玻毛利</td></tr><tr><td><strong>5</strong></td><td>二梯队</td><td><strong>300760 迈瑞医疗</strong></td><td>176.85</td><td><strong>150.00</strong>（-15.2%）</td><td>~19.7x / <strong>2.79%</strong> 股息</td><td>盯国内全年转正、110 亿商誉零减值与 H 股方案</td></tr><tr><td><strong>6</strong></td><td>一梯队</td><td><strong>600519 贵州茅台</strong></td><td>1,459.31</td><td><strong>1,220</strong>（-16.4%）</td><td>~18.6x / <strong>4.05–4.26%</strong> 股息</td><td>白酒寒冬未反转；放弃成长神话，盯批价 1,600 防线</td></tr><tr><td><strong>7</strong></td><td>一梯队</td><td><strong>600900 长江电力</strong></td><td>31.23</td><td><strong>25.50</strong>（-18.3%）</td><td>~18.6x / <strong>3.92%</strong> 股息</td><td>全池最硬但最贵；绝不追 3.2% 股息，等热钱撤离</td></tr><tr><td><strong>8</strong></td><td>一梯队</td><td><strong>002270 华明装备</strong></td><td>18.20</td><td><strong>14.50</strong>（-20.3%）</td><td>~17.8x / <strong>4.21%</strong> 股息</td><td>盯海外 +45% 持续性、MR 反击与 H 股备案落地</td></tr><tr><td><strong>9</strong></td><td>二梯队</td><td><strong>001232 嘉立创</strong></td><td>163.00</td><td><strong>98.00</strong>（-39.9%）</td><td>~23.0x / 扣现金 ~20.7x</td><td>次新溢价严重；死等 <strong>2027-08 大额解禁</strong> 挤泡沫</td></tr></tbody></table></div><hr/><h2 id="sec-17">模块七｜30 天大脑重塑日常打卡节奏</h2><ul><li><strong>每天（0 分钟看盘）</strong>：不盯分时图、不刷股评、不看财经弹窗。专注本职工作与生活，<strong>持续攒现金子弹</strong>。</li><li><strong>每周（15 分钟）</strong>：看一眼 SCI 宏观风险温度（美债 10Y/30Y、VIX、信用利差）与是否触发任意一只 Core 唤醒价闹钟。</li><li><strong>每季（2 小时）</strong>：等 Core 九股发布季报/年报，亲自对照各自的 6 条证伪红线打勾验货，记录进 <code>JOURNAL_决策复盘与错题本.md</code>。</li><li><strong>每次心动前（3 分钟）</strong>：强迫用“老板语言”重述一遍生意，写完 4 行验尸笔记，确认没犯 6 大心理误判之一。</li></ul><hr/><p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0;">研究辅助，不构成投资建议。</p>
+  </div>
+</main>
+<script>
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.onclick = () => {
+  document.body.classList.toggle('dark');
+  themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+};
+const searchInput = document.getElementById('search');
+const mainEl = document.getElementById('content');
+const origHTML = mainEl.innerHTML;
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  if (!q) { mainEl.innerHTML = origHTML; return; }
+  const esc = q.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const re = new RegExp('(' + esc + ')', 'gi');
+  mainEl.innerHTML = origHTML.replace(/>([^<]+)</g, (m, txt) => '>' + txt.replace(re, '<mark>$1</mark>') + '<');
+  const first = mainEl.querySelector('mark');
+  if (first) first.scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+</script>
+</body>
+</html>
